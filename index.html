@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f6f5b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Golf Gaming">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Golf Gaming</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Golf Gaming</p>
+          <h1 id="roundTitle">New round</h1>
+        </div>
+        <button id="newRoundBtn" class="icon-btn" type="button" aria-label="Reset round" title="Reset round">R</button>
+      </header>
+
+      <nav class="tabs" aria-label="App sections">
+        <button class="tab active" data-tab="setup" type="button">Setup</button>
+        <button class="tab" data-tab="score" type="button">Score</button>
+        <button class="tab" data-tab="results" type="button">Results</button>
+      </nav>
+
+      <section id="setup" class="view active">
+        <div class="section-head">
+          <h2>Round setup</h2>
+          <span id="setupStatus" class="status-pill">3 players</span>
+        </div>
+
+        <label class="field">
+          <span>Round name</span>
+          <input id="roundName" type="text" autocomplete="off">
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>1st 9 course</span>
+            <select id="frontCourse"></select>
+          </label>
+          <label class="field">
+            <span>2nd 9 course</span>
+            <select id="backCourse"></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Players</span>
+          <input id="playerCount" type="range" min="3" max="6" step="1">
+        </label>
+
+        <div id="playerCards" class="player-list"></div>
+
+        <div class="section-head spaced">
+          <h2>Golf courses</h2>
+          <button id="addCourseBtn" class="small-action" type="button">Add course</button>
+        </div>
+        <div class="course-editor">
+          <label class="field">
+            <span>Edit course</span>
+            <select id="courseEditSelect"></select>
+          </label>
+          <div class="grid-2">
+            <label class="field">
+              <span>Club</span>
+              <input id="courseClub" type="text" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Course name</span>
+              <input id="courseName" type="text" autocomplete="off">
+            </label>
+          </div>
+          <div id="courseHoleEditor" class="course-hole-grid"></div>
+          <div class="action-row">
+            <button id="saveCourseBtn" class="primary" type="button">Save course</button>
+            <button id="deleteCourseBtn" class="secondary" type="button">Delete</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Player vs player strokes</h2>
+          <span class="hint">take = positive</span>
+        </div>
+        <div class="handicap-tabs">
+          <button class="mini-tab active" data-nine="front" type="button">1st 9</button>
+          <button class="mini-tab" data-nine="back" type="button">2nd 9</button>
+        </div>
+        <div id="handicapMatrix" class="matrix"></div>
+      </section>
+
+      <section id="score" class="view">
+        <div class="section-head">
+          <h2>Hole score</h2>
+          <span id="holeMeta" class="status-pill"></span>
+        </div>
+        <div id="holeStepper" class="hole-strip"></div>
+        <div id="scoreCards" class="score-list"></div>
+        <div class="section-head spaced">
+          <h2>Individual score by hole</h2>
+          <span class="hint">tap hole number to edit</span>
+        </div>
+        <div id="scoreSummary" class="score-summary"></div>
+        <div class="sticky-actions">
+          <button id="prevHoleBtn" class="secondary" type="button">Previous</button>
+          <button id="nextHoleBtn" class="primary" type="button">Next hole</button>
+        </div>
+      </section>
+
+      <section id="results" class="view">
+        <div class="section-head">
+          <h2>Settlement</h2>
+          <span id="resultStatus" class="status-pill"></span>
+        </div>
+        <div id="leaderboard" class="leaderboard"></div>
+
+        <div class="section-head spaced">
+          <h2>Full detail report</h2>
+          <button id="printReportBtn" class="small-action" type="button">Print</button>
+        </div>
+        <div id="printReport" class="report-panel"></div>
+
+        <div class="section-head spaced">
+          <h2>Pair matches</h2>
+          <span class="hint">positive means first player wins</span>
+        </div>
+        <div id="pairResults" class="pair-list"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js");
+        });
+      }
+    </script>
+  </body>
+</html>
